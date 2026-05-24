@@ -1,0 +1,41 @@
+report_title: "Daily Standup Digest"
+
+sources:
+  - name: team-tasks
+    type: csv
+    path: examples/sample_data.csv
+  - name: sprint-metrics
+    type: json
+    path: examples/sample_metrics.json
+  # Uncomment to fetch from a live HTTP endpoint (e.g., GitHub Issues):
+  # - name: github-issues
+  #   type: http
+  #   url: https://api.github.com/repos/your-org/your-repo/issues?state=open&per_page=20
+  #   headers:
+  #     Accept: application/vnd.github.v3+json
+  #     Authorization: "token ${GITHUB_TOKEN}"
+
+channels:
+  - name: slack-daily
+    type: slack
+    webhook_env: SLACK_WEBHOOK_URL   # export SLACK_WEBHOOK_URL=https://hooks.slack.com/...
+  - name: discord-ops
+    type: discord
+    webhook_env: DISCORD_WEBHOOK_URL  # export DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+
+llm:
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+  max_tokens: 600
+  temperature: 0.2
+  prompt_template: |
+    Summarize the following team data into a concise daily standup digest.
+    Focus on: completed work, blockers, and next steps.
+
+    Data:
+    {data}
+
+schedule:
+  cron: "0 9 * * 1-5"   # 09:00 UTC on weekdays
+  timezone: UTC

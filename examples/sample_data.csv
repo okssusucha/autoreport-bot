@@ -1,0 +1,9 @@
+task,owner,status,priority,notes
+Deploy backend v1.2,Alice,done,high,Released to production at 14:00 UTC
+Fix login bug #341,Bob,done,high,Merged PR #87
+Write API documentation,Carol,in-progress,medium,ETA tomorrow
+Review Q2 KPI targets,Dave,pending,medium,Waiting on finance data
+Set up monitoring alerts,Alice,in-progress,high,PagerDuty integration
+Onboard new engineer,Bob,pending,low,Starting Monday
+Performance audit,Carol,done,medium,Identified 3 slow queries
+Update staging environment,Dave,in-progress,high,DB migration in progress

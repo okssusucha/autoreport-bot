@@ -1,0 +1,10 @@
+[
+  {"metric": "Deployments today", "value": 3, "trend": "up"},
+  {"metric": "Open incidents", "value": 0, "trend": "stable"},
+  {"metric": "Test coverage", "value": "87%", "trend": "up"},
+  {"metric": "Avg response time (ms)", "value": 142, "trend": "down"},
+  {"metric": "Active users (24h)", "value": 1248, "trend": "up"},
+  {"metric": "Error rate (%)", "value": 0.12, "trend": "stable"},
+  {"metric": "PRs merged this week", "value": 11, "trend": "up"},
+  {"metric": "Sprint velocity", "value": 34, "trend": "stable"}
+]
